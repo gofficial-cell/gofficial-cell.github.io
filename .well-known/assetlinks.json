@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "ge.sudoku.sudoku_ge",
+    "sha256_cert_fingerprints": ["6A:5A:A1:BB:CB:2F:2A:FF:DA:19:81:91:3E:80:7A:DD:F3:CD:91:4C:8F:0B:56:88:14:61:85:A6:C6:7D:35:32"]
+  }
+}]
