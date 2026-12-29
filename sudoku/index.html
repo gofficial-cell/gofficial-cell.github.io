@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ka"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Sudoku GE · მეგობარი გიწვევს!</title><meta name="description" content="ამოხსენი იგივე სუდოკუ და შეადარე შენი დრო მეგობრისას.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sudoku GE">
+<meta property="og:title" content="Sudoku GE · მეგობარი გიწვევს!"><meta property="og:description" content="ამოხსენი იგივე სუდოკუ და შეადარე შენი დრო მეგობრისას.">
+<meta property="og:image" content="https://gofficial-cell.github.io/sudoku/ka.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="მეგობარი გიწვევს!"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gofficial-cell.github.io/sudoku/ka.jpg"><link rel="icon" href="/sudoku/logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:16px;background:#18151b;color:#fff5e6;font:16px/1.55 system-ui,sans-serif}
+main{width:min(100%,440px);background:#252128;border:1px solid #51454f;border-radius:22px;overflow:hidden;text-align:center}img{width:100%;display:block}section{padding:22px}p{margin:0 0 16px}a,button{display:block;border-radius:14px;border:1px solid #62545c;background:none;color:inherit;text-decoration:none;padding:12px;font:inherit;font-weight:600;width:100%;margin:10px 0}#open{background:#f4d599;color:#381729;border:none}small{display:block;color:#dfd4da;margin:16px auto}code{color:#f4d599;overflow-wrap:anywhere;user-select:all}[hidden]{display:none}
+</style></head><body><main><img src="/sudoku/ka.jpg" alt="მეგობარი გიწვევს!"><section>
+<p>ამოხსენი იგივე სუდოკუ და შეადარე შენი დრო მეგობრისას.</p><a id="open" hidden>გახსენი გამოწვევა</a>
+<a href="https://play.google.com/store/apps/details?id=ge.sudoku.sudoku_ge">Sudoku GE Google Play-ზე</a>
+<small>თუ თამაში ჯერ არ გაქვს, დააყენე და ხელახლა დააჭირე მოწვევის ბმულს.</small><div id="fallback" hidden><small>თუ ბმული არ გაიხსნა, თამაშში აირჩიე „მეგობრის გამოწვევა“ და ჩასვი კოდი.</small>
+<code id="code"></code><button id="copy">კოდის კოპირება</button></div>
+</section></main>
+<script>
+const values=new URLSearchParams(location.search).getAll("c"), value=values[0];
+if(values.length===1 && /^SG1-[0-5]-[0-9A-Z]{1,3}-[0-9A-Z]{1,7}-[0-9A-Z]{1,2}-[0-9A-Z]{1,2}-[0-9A-Z]{1,6}-[0-9A-Z]{3}$/.test(value)){
+ const openButton=document.getElementById('open'),copyButton=document.getElementById('copy');
+ openButton.href='intent://gofficial-cell.github.io/sudoku/?c='+value+'#Intent;scheme=https;package=ge.sudoku.sudoku_ge;end';
+ document.getElementById('code').textContent=value;
+ document.getElementById('fallback').hidden=openButton.hidden=false;
+ copyButton.onclick=async()=>{
+  try{await navigator.clipboard.writeText(value);copyButton.textContent='კოდი დაკოპირდა'}
+  catch{const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ };
+}
+</script></body></html>
